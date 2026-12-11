@@ -1610,7 +1610,11 @@ CURLcode Curl_cookie_getlist(struct Curl_easy *data,
     else
       array = arrbuf;
 
+    /* since there was at least one match, there must be a list and there must
+       be a list head */
+    DEBUGASSERT(list);
     n = Curl_llist_head(list);
+    DEBUGASSERT(n);
 
     for(i = 0; n; n = Curl_node_next(n))
       array[i++] = Curl_node_elem(n);

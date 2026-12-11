@@ -1614,6 +1614,7 @@ CURLcode Curl_cookie_getlist(struct Curl_easy *data,
 
     for(i = 0; n; n = Curl_node_next(n))
       array[i++] = Curl_node_elem(n);
+    DEBUGASSERT(i == matches);
 
     if((matches > MAX_COOKIE_SEND_AMOUNT) || (len >= MAX_COOKIE_HEADER_LEN)) {
       /*
